@@ -1,7 +1,6 @@
 
 import tkinter as tk
 import random
-from tkinter import messagebox
 
 # Original word list
 word_list = ["audacity", "horse", "camel"]
@@ -71,90 +70,106 @@ stages = [
 ========='''
 ]
 
-# Initialize main window
+# Main window
 root = tk.Tk()
 root.title("Hangman Game")
-root.geometry("600x650")
+root.geometry("700x800")
+root.state("zoomed")
 root.configure(bg="#171923")
-root.resizable(False, False)
+root.resizable(True, True)
+
+# Main container
+main_frame = tk.Frame(root, bg="#171923")
+main_frame.pack(fill="both", expand=True)
 
 # Title
 title = tk.Label(
-    root,
+    main_frame,
     text="HANGMAN",
     font=("Arial", 30, "bold"),
     bg="#171923",
     fg="#F6C453"
 )
-title.pack(pady=15)
+title.pack(pady=8)
 
 # Hangman drawing
 hangman_label = tk.Label(
-    root,
+    main_frame,
     text="",
-    font=("Courier New", 15, "bold"),
+    font=("Courier New", 14, "bold"),
     bg="#171923",
-    fg="#FFFFFF",
+    fg="white",
     justify="left"
 )
-hangman_label.pack(pady=10)
+hangman_label.pack(pady=5)
 
-# Lives display
+# Lives
 lives_label = tk.Label(
-    root,
+    main_frame,
     text="Lives: 6",
     font=("Arial", 16, "bold"),
     bg="#171923",
     fg="#FF6464"
 )
-lives_label.pack(pady=10)
+lives_label.pack(pady=5)
 
 # Word display
 word_label = tk.Label(
-    root,
+    main_frame,
     text="",
     font=("Arial", 28, "bold"),
     bg="#171923",
-    fg="#FFFFFF"
+    fg="white"
 )
-word_label.pack(pady=20)
+word_label.pack(pady=10)
 
-# Message display
+# Message
 message_label = tk.Label(
-    root,
+    main_frame,
     text="Guess a letter!",
     font=("Arial", 14),
     bg="#171923",
     fg="#A0AEC0"
 )
-message_label.pack(pady=10)
+message_label.pack(pady=5)
 
 # Keyboard frame
-keyboard_frame = tk.Frame(root, bg="#171923")
-keyboard_frame.pack(pady=15)
+keyboard_frame = tk.Frame(main_frame, bg="#171923")
+keyboard_frame.pack(pady=5)
 
-# Store buttons
+# Dictionary for buttons
 letter_buttons = {}
+
 
 # Update word display
 def update_word():
+
     display = ""
 
     for letter in chosen_word:
+
         if letter in correct_letters:
             display += letter + " "
+
         else:
             display += "_ "
 
     word_label.config(text=display)
 
 
-# Handle letter guessing
+# Disable all buttons
+def disable_buttons():
+
+    for button in letter_buttons.values():
+        button.config(state="disabled")
+
+
+# Check guessed letter
 def check_letter(guess):
 
     global lives
 
-    if lives == 0 or "_" not in word_label["text"]:
+    if lives == 0:
         return
 
     letter_buttons[guess].config(
@@ -165,6 +180,7 @@ def check_letter(guess):
     if guess in chosen_word:
 
         correct_letters.append(guess)
+
         message_label.config(
             text="Correct guess!",
             fg="#48BB78"
@@ -179,14 +195,14 @@ def check_letter(guess):
             fg="#FC8181"
         )
 
-    # Update game interface
+    # Update display
     update_word()
 
     lives_label.config(text=f"Lives: {lives}")
 
     hangman_label.config(text=stages[lives])
 
-    # Check winning condition
+    # Winning condition
     if "_" not in word_label["text"]:
 
         message_label.config(
@@ -196,7 +212,7 @@ def check_letter(guess):
 
         disable_buttons()
 
-    # Check losing condition
+    # Losing condition
     elif lives == 0:
 
         message_label.config(
@@ -207,23 +223,19 @@ def check_letter(guess):
         disable_buttons()
 
 
-# Disable all keyboard buttons
-def disable_buttons():
-
-    for button in letter_buttons.values():
-        button.config(state="disabled")
-
-
 # Restart game
 def restart_game():
 
     global lives, chosen_word, correct_letters
 
     lives = 6
+
     correct_letters = []
+
     chosen_word = random.choice(word_list)
 
     lives_label.config(text="Lives: 6")
+
     hangman_label.config(text=stages[6])
 
     message_label.config(
@@ -233,7 +245,9 @@ def restart_game():
 
     update_word()
 
-    for letter, button in letter_buttons.items():
+    # Enable all buttons again
+    for button in letter_buttons.values():
+
         button.config(
             state="normal",
             bg="#2D3748"
@@ -248,20 +262,21 @@ for i, letter in enumerate(alphabet):
     button = tk.Button(
         keyboard_frame,
         text=letter.upper(),
-        font=("Arial", 12, "bold"),
+        font=("Arial", 11, "bold"),
         width=4,
-        height=2,
+        height=1,
         bg="#2D3748",
         fg="white",
         activebackground="#F6C453",
+        activeforeground="#171923",
         command=lambda l=letter: check_letter(l)
     )
 
     button.grid(
         row=i // 7,
         column=i % 7,
-        padx=4,
-        pady=4
+        padx=3,
+        pady=2
     )
 
     letter_buttons[letter] = button
@@ -269,23 +284,27 @@ for i, letter in enumerate(alphabet):
 
 # Restart button
 restart_button = tk.Button(
-    root,
+    main_frame,
     text="RESTART GAME",
     font=("Arial", 13, "bold"),
     bg="#F6C453",
     fg="#171923",
+    activebackground="#FFD978",
     width=20,
     height=2,
     command=restart_game
 )
 
-restart_button.pack(pady=20)
+restart_button.pack(pady=12)
 
 
-# Start first game
+# Start game
 chosen_word = random.choice(word_list)
+
 hangman_label.config(text=stages[6])
+
 update_word()
+
 
 # Run application
 root.mainloop()

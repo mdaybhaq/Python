@@ -26,9 +26,9 @@ for char in range (1,nr_symbols+1): #4 char password
     password_list.append(random.choice(symbols))
 for char in range (1,nr_numbers+1): #4 char password
     password_list.append(random.choice(numbers))
+print(password_list)
 random.shuffle(password_list)
 print(password_list)
-
 password=""
 
 for char in password_list:

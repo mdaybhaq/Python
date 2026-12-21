@@ -1,3 +1,4 @@
+--version
 def num_sq(number):
 	sq=number**2	
 	return sq;

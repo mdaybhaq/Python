@@ -60,8 +60,6 @@ stages = [
 ========='''
 ]
 chosen_word=random.choice(word_list)
-print(chosen_word)
-
 placeholder = ""
 
 for position in range(len(chosen_word)):
@@ -76,9 +74,9 @@ while not game_over:
     display=""
     for letter in chosen_word:
         if letter==guess:
-            display+=letter
+``            display+=letter
             correct_letters.append(guess)
-        elif letter in correct_letters:
+        elif letter in correct_letters: #To keep previously guessed correct letters visible in their original positions
             display+=letter
         else:
             display+="_"
