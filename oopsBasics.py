@@ -9,5 +9,4 @@ my_screen = Screen ()
 print(my_screen.canvheight)
 my_screen.exitonclick()
 
-import prettytable
  
